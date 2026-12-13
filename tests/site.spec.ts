@@ -100,3 +100,12 @@ test('reduced motion shows the full terminal and the first role without animatin
   await expect(page.locator('#role-typer')).toHaveText('evaluates coding agents');
   await expect(page.locator('.project-card').first()).toHaveCSS('opacity', '1');
 });
+
+test('résumé lists current projects and links to vish-2204', async ({ page }) => {
+  await page.goto('/resume.html');
+  await expect(page.getByRole('heading', { name: /Pip: AI Purchasing Agent/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Live: ai-purchasing-agent/ })).toHaveAttribute('href', 'https://ai-purchasing-agent-i251.onrender.com');
+  const hrefs = await page.locator('a[href*="github.com"]').evaluateAll(links => links.map(link => (link as HTMLAnchorElement).href));
+  for (const href of hrefs) expect(href).toMatch(/^https:\/\/github\.com\/vish-2204(\/|$)/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
